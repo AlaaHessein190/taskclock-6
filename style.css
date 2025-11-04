@@ -1,0 +1,72 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(to right, #8e2de2, #4a00e0); /* خلفية جميلة متدرجة */
+    color: #fff;
+    overflow: hidden;
+}
+
+.clock-container {
+    perspective: 1000px; /* لإضافة عمق لتأثير 3D */
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.4); /* خلفية داكنة شفافة للبطاقة */
+    border-radius: 15px;
+    padding: 30px 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1); /* ظل واضح */
+    text-align: center;
+    transition: transform 0.5s ease-in-out;
+    transform: rotateY(0deg) rotateX(0deg); /* بداية بدون دوران */
+}
+
+/* Bonus: تأثير طفيف عند التحويم */
+.card:hover {
+    transform: rotateY(5deg) rotateX(5deg);
+}
+
+.title {
+    font-size: 0.9em;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.time {
+    font-size: 4em;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.7); /* ظل نصي للأرقام */
+    margin-bottom: 15px;
+}
+
+.date {
+    font-size: 1.2em;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 1px;
+}
+
+/* لتحسين المظهر، نضيف بعض الدوائر في الخلفية */
+.circle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    filter: blur(10px);
+}
+.circle:nth-child(1) {
+    width: 150px;
+    height: 150px;
+    top: 10%;
+    left: 15%;
+}
+.circle:nth-child(2) {
+    width: 200px;
+    height: 200px;
+    bottom: 15%;
+    right: 20%;
+}
